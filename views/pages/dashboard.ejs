@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<div class="dashboard-container" style="max-width: 800px; margin: 0 auto;">
+    
+    <div class="card hero-card" style="background: var(--primary-color); color: white; padding: 2rem; border-radius: 15px; text-align: center; margin-bottom: 20px;">
+        <h3>🌙 Ramadan Mubarak, <%= user.name %>!</h3>
+        <p style="font-size: 0.9rem; opacity: 0.8;"><%= hijriDate %></p>
+        
+        <div style="margin-top: 20px;">
+            <h1 style="font-size: 3rem; font-weight: bold;" id="countdown">00:00:00</h1>
+            <p>Time remaining for <span id="nextEvent">Iftar</span></p>
+        </div>
+    </div>
+
+    <div class="card" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <h4 style="margin-bottom: 15px;">Today's Tracker</h4>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="checkbox-container">
+                <input type="checkbox" id="rozaCheck"> 
+                <span class="checkmark"></span> Kept Roza?
+            </label>
+            <label class="checkbox-container">
+                <input type="checkbox" id="tarawihCheck"> 
+                <span class="checkmark"></span> Tarawih?
+            </label>
+        </div>
+    </div>
+
+    <div class="card" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <h4 style="margin-bottom: 15px;">Prayer Times (Dhaka)</h4>
+        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;">Sehri End (Fajr)</td>
+                <td style="text-align: right; font-weight: bold;"><%= prayerTimes.fajr %></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;">Dhuhr</td>
+                <td style="text-align: right; font-weight: bold;"><%= prayerTimes.dhuhr %></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;">Asr (<%= user.madhhab %>)</td>
+                <td style="text-align: right; font-weight: bold;"><%= prayerTimes.asr %></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee; background: #fff3cd;">
+                <td style="padding: 10px;"><strong>Iftar (Maghrib)</strong></td>
+                <td style="text-align: right; font-weight: bold; color: #856404;"><%= prayerTimes.maghrib %></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px;">Isha</td>
+                <td style="text-align: right; font-weight: bold;"><%= prayerTimes.isha %></td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // সার্ভার থেকে ইফতার ও সেহরির সময় নেওয়া
+    const iftarTime = "<%= prayerTimes.maghrib %>"; 
+    const sehriTime = "<%= prayerTimes.fajr %>";
+    
+    // (এখানে আমরা সিম্পল জাভাস্ক্রিপ্ট দিয়ে কাউন্টডাউন লজিক বসাবো)
+    // আপাতত স্ট্যাটিক থাকুক, পরের ধাপে ডাইনামিক করব।
+</script>
+
+<%- include('../partials/footer') %>

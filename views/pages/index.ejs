@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="hero">
+    <h1 style="color: var(--primary-color); margin-bottom: 10px;">Welcome to Ramadan Companion</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 20px;">
+        Track your Fasting, Prayers, and Spiritual Growth in one place.
+    </p>
+    <div style="margin-top: 20px;">
+        <a href="/login" class="btn" style="width: auto; margin-right: 10px;">Login</a>
+        <a href="/register" class="btn" style="width: auto; background-color: #555;">Register</a>
+    </div>
+</div>
+
+<div style="margin-top: 3rem; text-align: center;">
+    <h3>Features</h3>
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 20px;">
+        <div style="padding: 20px; width: 30%;">
+            <h4>📅 Prayer Times</h4>
+            <p>Accurate times based on your location.</p>
+        </div>
+        <div style="padding: 20px; width: 30%;">
+            <h4>📊 Ibadah Tracker</h4>
+            <p>Track Roza, Salat, and Quran progress.</p>
+        </div>
+        <div style="padding: 20px; width: 30%;">
+            <h4>📖 Daily Content</h4>
+            <p>Hadith, Duas and Masala every day.</p>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+    
+</body>
+</html>
